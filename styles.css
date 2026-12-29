@@ -1,0 +1,117 @@
+/* Fundación Sin Límites — capa visual incremental */
+:root {
+  --fsl-blue: #214f9b;
+  --fsl-green: #18745d;
+  --fsl-lime: #c4ef79;
+  --fsl-soft: #eef6f0;
+  --fsl-border: #e2ebe4;
+  --fsl-shadow: 0 12px 34px rgba(28, 64, 45, .07);
+}
+
+html { scroll-behavior: smooth; }
+button, a, summary, input { -webkit-tap-highlight-color: transparent; }
+button, .panel, .item-card, .course, .task, .question { transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+
+.content { max-width: 1600px; animation: fsl-page-in .32s ease both; }
+.section.show { animation: fsl-section-in .3s ease both; }
+.panel, article.panel { border-color: var(--fsl-border); box-shadow: 0 1px 3px rgba(28, 64, 45, .035); }
+article.panel { position: relative; overflow: hidden; padding: 24px; border-radius: 15px; }
+article.panel::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: linear-gradient(180deg, var(--fsl-green), #a5d86b); opacity: .8; }
+article.panel:hover { transform: translateY(-2px); box-shadow: 0 5px 14px rgba(28, 64, 45, .07); border-color: #c9dfce; }
+#cursos > .welcome { max-width: 1040px; margin: 0 auto 25px; align-items: center; }
+#course-list { display: grid; grid-template-columns: minmax(0, 1fr); width: min(100%, 980px); margin: 0 auto; align-items: start; gap: 18px; }
+#course-list > article.panel { width: 100%; min-width: 0; }
+#tareas > .welcome, #perfil > .welcome { max-width: 1040px; margin: 0 auto 25px; align-items: center; }
+#tareas > .assignment-detail, #tareas > .panel, #perfil > .panel { width: min(100%, 1040px); margin-left: auto; margin-right: auto; }
+#perfil > .panel { padding: 26px; }
+.panel-head { gap: 12px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; background: var(--fsl-soft); color: var(--fsl-green); font-weight: 700; padding: 7px 11px; }
+.progress-row .bar { height: 8px; background: #edf1ed; }
+.progress-row .bar i { background: linear-gradient(90deg, #27876d, #78bd78); transition: width .7s cubic-bezier(.2,.75,.25,1); }
+.question { border: 1px solid var(--fsl-border); border-radius: 12px; background: #fbfcfb; padding: 0; overflow: hidden; }
+.question[open] { background: #fff; border-color: #cfe2d2; box-shadow: 0 5px 18px rgba(28,64,45,.05); }
+.question summary { list-style: none; cursor: pointer; padding: 14px 16px; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.question summary::-webkit-details-marker { display: none; }
+.question summary::before { content: "＋"; color: var(--fsl-green); font-weight: 700; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--fsl-soft); transition: transform .2s ease; }
+.question[open] summary::before { content: "−"; transform: rotate(180deg); }
+.question > p, .question > div { margin: 0; padding: 0 16px 13px 44px; }
+.question > div label { border-top: 1px solid #edf1ed; }
+.question input[type="checkbox"] { accent-color: var(--fsl-green); width: 17px; height: 17px; flex: 0 0 auto; cursor: pointer; }
+.question input[type="checkbox"]:checked { animation: fsl-check .28s ease; }
+.item-card { border-color: var(--fsl-border); border-radius: 13px; padding: 18px; }
+.item-card:hover { border-color: #cfe2d2; box-shadow: 0 8px 22px rgba(28,64,45,.055); }
+.nav .ico { width:22px; height:22px; display:grid; place-items:center; flex:0 0 22px; color:#75867d; }
+.nav .ico svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease,color .2s ease; }
+.nav button { min-height:44px; }
+.nav button:hover .ico svg { transform:translateY(-1px) scale(1.06); }
+.nav button.active .ico { color:var(--fsl-green); }
+.nav button.active .ico svg { stroke-width:2.1; }
+.app.sidebar-collapsed .nav .ico { width:24px; height:24px; flex-basis:24px; }
+.app.sidebar-collapsed .nav .ico svg { width:21px; height:21px; }
+.primary, .auth-primary { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease; }
+.primary:hover { transform: translateY(-1px); box-shadow: 0 5px 14px rgba(67, 112, 45, .16); }
+.primary:active, .secondary:active { transform: scale(.98); }
+.secondary { border-radius: 9px; border-color: var(--fsl-border); }
+.course-art, .task-ico { transition: transform .25s ease; }
+.course:hover .course-art, .task:hover .task-ico { transform: scale(1.06) rotate(-2deg); }
+.empty { border: 1px dashed var(--fsl-border); border-radius: 12px; background: #fbfcfb; }
+.assignment-detail { background:#fff; border:1px solid #e3e9e5; border-radius:14px; margin:0 0 22px; padding:18px; box-shadow:0 2px 8px rgba(32,55,42,.035); }
+.assignment-heading { display:flex; align-items:center; gap:14px; padding:4px 2px 18px; border-bottom:1px solid #e1e7e3; }
+.assignment-symbol { display:grid; place-items:center; width:48px; height:48px; flex:none; border-radius:11px; color:#fff; background:#4085c8; font-size:26px; font-weight:700; }
+.assignment-heading h2 { color:#214f9b; font:700 clamp(18px,2.2vw,26px) Manrope,sans-serif; margin:4px 0 0; }
+.assignment-course { margin-left:auto; color:var(--fsl-blue); font-size:13px; text-align:right; }
+.assignment-body { background:#f7f8f9; margin:14px 0 0; padding:20px; border-radius:10px; }
+.assignment-state { display:inline-flex; align-items:center; padding:8px 13px; border-radius:5px; font-size:13px; font-weight:700; }
+.task-done { color:#226d34; background:#d8f0d9; }
+.task-sent { color:#245a91; background:#e2effb; }
+.task-pending { color:#855a12; background:#fff0d2; }
+.assignment-meta,.assignment-instructions { padding:15px 0; border-top:1px solid #dce2e5; font-size:14px; line-height:1.65; }
+.assignment-instructions { margin-top:5px; }
+.assignment-instructions p { margin:8px 0; white-space:pre-wrap; }
+.assignment-body h3 { font:700 20px Manrope,sans-serif; margin:25px 0 12px; }
+.submission-table { border:1px solid #d7dfe4; background:#fff; }
+.submission-table>div { display:grid; grid-template-columns:minmax(170px,25%) 1fr; border-top:1px solid #d7dfe4; min-height:48px; }
+.submission-table>div:first-child { border-top:0; }
+.submission-table b,.submission-table span { padding:12px 14px; font-size:13px; }
+.submission-table b { background:#f3f5f6; }
+.assignment-submit { margin-top:15px; }
+.assignment-teacher-tools { margin-top:18px; }
+.assignment-teacher-tools .question { margin-top:10px; }
+.user-row { display:flex; align-items:center; justify-content:space-between; gap:14px; }
+.user-row small { display:block; color:var(--muted); margin-top:5px; overflow-wrap:anywhere; }
+.error-text { color:#a33; font-size:13px; line-height:1.5; }
+.profile-admin-module { margin-top:28px; padding:20px; border:1px solid #dce9df; border-radius:14px; background:linear-gradient(145deg,#fbfdfb,#f3f8f3); }
+.profile-admin-module .panel-head { align-items:center; }
+.profile-admin-module h3 { margin:6px 0; }
+.profile-admin-module .panel-head p { margin:5px 0; color:var(--muted); font-size:13px; }
+.admin-profile-form { display:grid; grid-template-columns:1fr 1fr; gap:0 18px; align-items:end; }
+.admin-profile-form .field,.admin-profile-form .form-control { grid-column:span 1; }
+.admin-profile-form button,.admin-profile-form #profile-admin-status { grid-column:1/-1; justify-self:start; }
+.certificate-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--fsl-border); padding:14px 0; }
+a { color: var(--fsl-blue); text-underline-offset: 3px; }
+a:hover { color: var(--fsl-green); }
+
+@keyframes fsl-page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fsl-section-in { from { opacity: .8; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fsl-check { 50% { transform: scale(1.2); } }
+
+@media (max-width: 700px) {
+  #cursos > .welcome, #tareas > .welcome, #perfil > .welcome { display:flex; gap:14px; align-items:flex-start; }
+  #course-list, #tareas > .assignment-detail, #tareas > .panel, #perfil > .panel { width:100%; }
+  article.panel { padding: 18px 16px; }
+  .panel-head { align-items: flex-start; }
+  .question summary { padding: 12px; }
+  .question > p, .question > div { padding-left: 14px; padding-right: 12px; }
+  .assignment-detail { padding:10px; }
+  .assignment-heading { align-items:flex-start; flex-wrap:wrap; gap:10px; }
+  .assignment-course { width:100%; margin:0 0 0 58px; text-align:left; }
+  .assignment-body { padding:13px; }
+  .submission-table>div { grid-template-columns:1fr; }
+  .submission-table b { padding-bottom:5px; }
+  .submission-table span { padding-top:5px; }
+  .admin-profile-form { grid-template-columns:1fr; }
+  .admin-profile-form .field,.admin-profile-form .form-control { grid-column:1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
